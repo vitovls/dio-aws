@@ -1,8 +1,6 @@
 # Assistente Financeiro com AWS Step Functions (Simulação de Bot do Telegram)
 
-Projeto de estudo desenvolvido durante o bootcamp da DIO, simulando o fluxo de um bot de finanças pessoais no Telegram usando AWS Step Functions como orquestrador. O workflow recebe uma mensagem do usuário (texto ou arquivo), extrai as transações financeiras com IA e registra tudo no banco antes de responder ao bot.
-
-![Diagrama da máquina de estados](stepfunctions_graph.svg)
+Projeto de estudo desenvolvido durante o bootcamp da DIO, simulando o fluxo de um bot de finanças pessoais no Telegram usando AWS Step Functions como orquestrador. O workflow recebe uma mensagem do usuário (texto ou arquivo), extrai as transações financeiras com IA e registra tudo no banco antes de responder ao bot
 
 ## Visão geral
 
