@@ -1,5 +1,5 @@
 AWSTemplateFormatVersion: '2010-09-09'
-Description: EC2 basico com Ubuntu, Apache e Hello World
+Description: EC2 basico com Linux, Apache e Hello World
 
 Resources:
   WebSecurityGroup:
