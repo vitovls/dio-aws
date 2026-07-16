@@ -1,0 +1,49 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: EC2 basico com Ubuntu, Apache e Hello World
+
+Resources:
+  WebSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Liberar porta 80 para o Apache
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          CidrIp: 0.0.0.0/0
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          CidrIp: 0.0.0.0/0
+
+  MinhaInstanciaEC2:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: ami-04ea4e8270c27626c
+      InstanceType: t3.micro
+      SecurityGroupIds:
+        - !Ref WebSecurityGroup
+      KeyName: ChavesLinux
+      Tags:
+        - Key: Name
+          Value: EC2-Vls
+
+      UserData: !Base64
+        Fn::Sub: |
+          #!/bin/bash -xe
+          # No Amazon Linux usamos dnf (ou yum) e o pacote se chama httpd
+          dnf update -y
+          dnf install -y httpd.x86_64
+
+          # Inicia e ativa o serviço Apache
+          systemctl start httpd
+          systemctl enable httpd
+
+          # Cria a pasta e escreve o Hello World na pasta padrão do RedHat
+          mkdir -p /var/www/html
+          echo "<h1>Hello World!</h1>" > /var/www/html/index.html
+
+Outputs:
+  LinkDoSite:
+    Description: URL para acessar o seu Hello World
+    Value: !Sub http://${MinhaInstanciaEC2.PublicIp}
