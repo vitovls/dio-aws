@@ -1,5 +1,4 @@
-# Guardião Financeiro — Stack de IA (Step Functions)
-
+# Guardião Financeiro — Stack de IA
 Infraestrutura serverless para processar mensagens do bot: texto (transação/consulta) ou arquivo (foto/PDF via OCR).
 
 ## Recursos
